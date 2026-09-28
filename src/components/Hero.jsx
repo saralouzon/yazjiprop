@@ -21,7 +21,7 @@ export default function Hero() {
   return (
     <section id="hero" className="relative min-h-[92vh] lg:min-h-screen flex items-center justify-center pt-24 pb-16 sm:pt-32 sm:pb-24 overflow-hidden bg-[#FAF6F0] dark:bg-[#0A192F] transition-colors duration-300">
       
-      {/* Background Image with adaptive overlay for light/dark themes */}
+      {/* Background Image */}
       <div 
         className="absolute inset-0 bg-cover bg-center z-0 transition-transform duration-75 scale-105"
         style={{ 
@@ -44,13 +44,13 @@ export default function Hero() {
           </span>
         </div>
 
-        {/* Main Headline */}
-        <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#0A192F] dark:text-white leading-tight mb-4 sm:mb-6 font-heading tracking-tight">
-          {t('hero_title_1')} <br />
-          <span className="text-gold-gradient">
+        {/* Main Headline with generous Arabic & English line height */}
+        <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#0A192F] dark:text-white leading-relaxed sm:leading-relaxed md:leading-[1.4] lg:leading-[1.4] mb-6 sm:mb-8 font-heading tracking-tight">
+          <span className="block mb-2">{t('hero_title_1')}</span>
+          <span className="text-gold-gradient block mb-2">
             {t('hero_title_2')}
-          </span> <br />
-          <span className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-light italic text-gray-700 dark:text-gray-300 font-serif">
+          </span>
+          <span className="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-light italic text-gray-700 dark:text-gray-300 font-serif block">
             {t('hero_title_3')}
           </span>
         </h1>
@@ -80,7 +80,7 @@ export default function Hero() {
             </div>
             <div>
               <p className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400">{t('badge_gov')}</p>
-              <p className="text-xs sm:text-sm font-bold text-[#0A192F] dark:text-white leading-tight">{t('badge_gov_val')}</p>
+              <p className="text-xs sm:text-sm font-bold text-[#0A192F] dark:text-white leading-relaxed">{t('badge_gov_val')}</p>
             </div>
           </div>
 
@@ -90,7 +90,7 @@ export default function Hero() {
             </div>
             <div>
               <p className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400">{t('badge_legacy')}</p>
-              <p className="text-xs sm:text-sm font-bold text-[#0A192F] dark:text-white leading-tight">{t('badge_legacy_val')}</p>
+              <p className="text-xs sm:text-sm font-bold text-[#0A192F] dark:text-white leading-relaxed">{t('badge_legacy_val')}</p>
             </div>
           </div>
 
@@ -100,7 +100,7 @@ export default function Hero() {
             </div>
             <div>
               <p className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400">{t('badge_portfolio')}</p>
-              <p className="text-xs sm:text-sm font-bold text-[#0A192F] dark:text-white leading-tight">{t('badge_portfolio_val')}</p>
+              <p className="text-xs sm:text-sm font-bold text-[#0A192F] dark:text-white leading-relaxed">{t('badge_portfolio_val')}</p>
             </div>
           </div>
 
@@ -110,7 +110,7 @@ export default function Hero() {
             </div>
             <div>
               <p className="text-[10px] sm:text-xs text-gray-500 dark:text-gray-400">{t('badge_opt')}</p>
-              <p className="text-xs sm:text-sm font-bold text-[#0A192F] dark:text-white leading-tight">{t('badge_opt_val')}</p>
+              <p className="text-xs sm:text-sm font-bold text-[#0A192F] dark:text-white leading-relaxed">{t('badge_opt_val')}</p>
             </div>
           </div>
         </div>
