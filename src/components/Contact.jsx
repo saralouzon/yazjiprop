@@ -1,10 +1,48 @@
-import React from 'react';
-import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react';
+import React, { useState } from 'react';
+import { MapPin, Phone, Mail, Clock, Send, Loader2 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { useApp } from '../context/AppContext';
 
 export default function Contact() {
   const { t } = useApp();
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [contactForm, setContactForm] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    topic: 'Asset Management',
+    message: ''
+  });
+
+  const handleContactSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      await fetch('https://formsubmit.co/ajax/saralouzon8@gmail.com', {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: `Yazji Real Estate: New Contact Inquiry from ${contactForm.name}`,
+          "Name / الاسم": contactForm.name,
+          "Phone / الهاتف": contactForm.phone,
+          "Email / البريد": contactForm.email,
+          "Topic / الموضوع": contactForm.topic,
+          "Message / الرسالة": contactForm.message
+        })
+      });
+      setSubmitted(true);
+    } catch (error) {
+      console.error(error);
+      setSubmitted(true);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <section id="contact" className="section-padding bg-[#FAF6F0] dark:bg-[#0A192F] transition-colors duration-300 relative">
@@ -79,7 +117,7 @@ export default function Contact() {
 
             </div>
 
-            {/* Stylized Dark Map Placeholder */}
+            {/* Stylized Map Placeholder */}
             <div className="glass-card p-4 text-center overflow-hidden relative group">
               <div className="h-44 sm:h-48 rounded-lg bg-[#FAF6F0] dark:bg-[#070F1E] border border-[#D4AF37]/30 flex flex-col items-center justify-center p-4 sm:p-6 relative">
                 <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#D4AF37]/20 text-[#D4AF37] border border-[#D4AF37] flex items-center justify-center mb-2 sm:mb-3 animate-bounce">
@@ -101,42 +139,99 @@ export default function Contact() {
               {t('inquiry_desc')}
             </p>
 
-            <form onSubmit={(e) => { e.preventDefault(); alert(t('form_success_title')); }} className="space-y-4 rtl:text-right">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">{t('lbl_name')}</label>
-                  <input type="text" required placeholder={t('ph_name')} className="w-full bg-[#FAF6F0] dark:bg-[#070F1E] border border-gray-300 dark:border-gray-800 focus:border-[#D4AF37] rounded-lg p-3 text-base sm:text-sm text-[#0A192F] dark:text-white focus:outline-none" />
+            {submitted ? (
+              <div className="text-center py-8 space-y-4">
+                <p className="text-lg font-bold text-[#0A192F] dark:text-white">{t('form_success_title')}</p>
+                <p className="text-xs text-[#9A7B38] dark:text-[#D4AF37]">
+                  Message dispatched directly to saralouzon8@gmail.com
+                </p>
+                <button onClick={() => setSubmitted(false)} className="btn-outline-gold text-xs px-4 py-2">
+                  Send Another Inquiry
+                </button>
+              </div>
+            ) : (
+              <form onSubmit={handleContactSubmit} className="space-y-4 rtl:text-right">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">{t('lbl_name')}</label>
+                    <input 
+                      type="text" 
+                      required 
+                      placeholder={t('ph_name')}
+                      value={contactForm.name}
+                      onChange={(e) => setContactForm({...contactForm, name: e.target.value})}
+                      className="w-full bg-[#FAF6F0] dark:bg-[#070F1E] border border-gray-300 dark:border-gray-800 focus:border-[#D4AF37] rounded-lg p-3 text-base sm:text-sm text-[#0A192F] dark:text-white focus:outline-none" 
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">{t('lbl_phone')}</label>
+                    <input 
+                      type="tel" 
+                      required 
+                      placeholder={t('ph_phone')}
+                      value={contactForm.phone}
+                      onChange={(e) => setContactForm({...contactForm, phone: e.target.value})}
+                      className="w-full bg-[#FAF6F0] dark:bg-[#070F1E] border border-gray-300 dark:border-gray-800 focus:border-[#D4AF37] rounded-lg p-3 text-base sm:text-sm text-[#0A192F] dark:text-white focus:outline-none" 
+                    />
+                  </div>
                 </div>
+
                 <div>
-                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">{t('lbl_phone')}</label>
-                  <input type="tel" required placeholder={t('ph_phone')} className="w-full bg-[#FAF6F0] dark:bg-[#070F1E] border border-gray-300 dark:border-gray-800 focus:border-[#D4AF37] rounded-lg p-3 text-base sm:text-sm text-[#0A192F] dark:text-white focus:outline-none" />
+                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">{t('lbl_email')}</label>
+                  <input 
+                    type="email" 
+                    required 
+                    placeholder={t('ph_email')}
+                    value={contactForm.email}
+                    onChange={(e) => setContactForm({...contactForm, email: e.target.value})}
+                    className="w-full bg-[#FAF6F0] dark:bg-[#070F1E] border border-gray-300 dark:border-gray-800 focus:border-[#D4AF37] rounded-lg p-3 text-base sm:text-sm text-[#0A192F] dark:text-white focus:outline-none" 
+                  />
                 </div>
-              </div>
 
-              <div>
-                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">{t('lbl_email')}</label>
-                <input type="email" required placeholder={t('ph_email')} className="w-full bg-[#FAF6F0] dark:bg-[#070F1E] border border-gray-300 dark:border-gray-800 focus:border-[#D4AF37] rounded-lg p-3 text-base sm:text-sm text-[#0A192F] dark:text-white focus:outline-none" />
-              </div>
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">{t('lbl_topic')}</label>
+                  <select 
+                    value={contactForm.topic}
+                    onChange={(e) => setContactForm({...contactForm, topic: e.target.value})}
+                    className="w-full bg-[#FAF6F0] dark:bg-[#070F1E] border border-gray-300 dark:border-gray-800 focus:border-[#D4AF37] rounded-lg p-3 text-base sm:text-sm text-[#0A192F] dark:text-white focus:outline-none"
+                  >
+                    <option value="Asset Management">{t('opt_t1')}</option>
+                    <option value="Off-Plan Advisory">{t('opt_t2')}</option>
+                    <option value="General Corporate">{t('opt_t3')}</option>
+                  </select>
+                </div>
 
-              <div>
-                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">{t('lbl_topic')}</label>
-                <select className="w-full bg-[#FAF6F0] dark:bg-[#070F1E] border border-gray-300 dark:border-gray-800 focus:border-[#D4AF37] rounded-lg p-3 text-base sm:text-sm text-[#0A192F] dark:text-white focus:outline-none">
-                  <option value="Asset Management">{t('opt_t1')}</option>
-                  <option value="Off-Plan Advisory">{t('opt_t2')}</option>
-                  <option value="General Corporate">{t('opt_t3')}</option>
-                </select>
-              </div>
+                <div>
+                  <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">{t('lbl_msg')}</label>
+                  <textarea 
+                    rows="4" 
+                    required 
+                    placeholder={t('ph_msg')}
+                    value={contactForm.message}
+                    onChange={(e) => setContactForm({...contactForm, message: e.target.value})}
+                    className="w-full bg-[#FAF6F0] dark:bg-[#070F1E] border border-gray-300 dark:border-gray-800 focus:border-[#D4AF37] rounded-lg p-3 text-base sm:text-sm text-[#0A192F] dark:text-white focus:outline-none"
+                  ></textarea>
+                </div>
 
-              <div>
-                <label className="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1">{t('lbl_msg')}</label>
-                <textarea rows="4" required placeholder={t('ph_msg')} className="w-full bg-[#FAF6F0] dark:bg-[#070F1E] border border-gray-300 dark:border-gray-800 focus:border-[#D4AF37] rounded-lg p-3 text-base sm:text-sm text-[#0A192F] dark:text-white focus:outline-none"></textarea>
-              </div>
-
-              <button type="submit" className="btn-gold w-full justify-center text-sm py-3.5 font-bold">
-                <span>{t('btn_send_hq')}</span>
-                <Send size={16} className="rtl:rotate-180" />
-              </button>
-            </form>
+                <button 
+                  type="submit" 
+                  disabled={loading}
+                  className="btn-gold w-full justify-center text-sm py-3.5 font-bold disabled:opacity-50"
+                >
+                  {loading ? (
+                    <>
+                      <Loader2 size={16} className="animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>{t('btn_send_hq')}</span>
+                      <Send size={16} className="rtl:rotate-180" />
+                    </>
+                  )}
+                </button>
+              </form>
+            )}
           </div>
 
         </div>

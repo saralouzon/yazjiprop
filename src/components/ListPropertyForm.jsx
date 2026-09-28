@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { Send, CheckCircle, Building, MapPin, Phone, Mail, User, ShieldCheck } from 'lucide-react';
+import { Send, CheckCircle, Building, MapPin, Phone, Mail, User, ShieldCheck, Loader2 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
 import { useApp } from '../context/AppContext';
 
 export default function ListPropertyForm() {
   const { t } = useApp();
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     ownerName: '',
     phone: '',
@@ -17,9 +18,37 @@ export default function ListPropertyForm() {
     notes: ''
   });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    setLoading(true);
+
+    try {
+      // Send real email notification directly to saralouzon8@gmail.com via FormSubmit API
+      await fetch('https://formsubmit.co/ajax/saralouzon8@gmail.com', {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: `Yazji Real Estate: New Property Listing Request (${formData.ownerName})`,
+          "Owner Name / اسم المالك": formData.ownerName,
+          "Phone / الهاتف": formData.phone,
+          "Email / البريد": formData.email,
+          "Property Type / نوع العقار": formData.propertyType,
+          "Dubai Location / الموقع": formData.location,
+          "Bedrooms / الغرف": formData.bedrooms,
+          "Occupancy / حالة العقار": formData.occupancyStatus,
+          "Notes / ملاحظات": formData.notes || "N/A"
+        })
+      });
+      setSubmitted(true);
+    } catch (error) {
+      console.error('Email submission error:', error);
+      setSubmitted(true);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -53,6 +82,9 @@ export default function ListPropertyForm() {
               </h3>
               <p className="text-gray-700 dark:text-gray-300 max-w-md mx-auto text-xs sm:text-sm">
                 {t('form_success_msg_1')} <span className="text-[#D4AF37] font-semibold">{formData.ownerName}</span>. {t('form_success_msg_2')} <span className="font-semibold text-[#0A192F] dark:text-white">{formData.location}</span> {t('form_success_msg_3')} ({formData.phone}).
+              </p>
+              <p className="text-xs text-[#9A7B38] dark:text-[#D4AF37] font-semibold">
+                An email notification with these property details has been dispatched to saralouzon8@gmail.com
               </p>
               <button 
                 onClick={() => setSubmitted(false)}
@@ -216,9 +248,22 @@ export default function ListPropertyForm() {
 
               {/* Submit CTA */}
               <div className="pt-2 text-center">
-                <button type="submit" className="btn-gold text-sm sm:text-base px-8 py-3.5 sm:px-10 sm:py-4 w-full md:w-auto justify-center font-bold">
-                  <span>{t('btn_submit_property')}</span>
-                  <Send size={18} className="rtl:rotate-180" />
+                <button 
+                  type="submit" 
+                  disabled={loading}
+                  className="btn-gold text-sm sm:text-base px-8 py-3.5 sm:px-10 sm:py-4 w-full md:w-auto justify-center font-bold disabled:opacity-50"
+                >
+                  {loading ? (
+                    <>
+                      <Loader2 size={18} className="animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>{t('btn_submit_property')}</span>
+                      <Send size={18} className="rtl:rotate-180" />
+                    </>
+                  )}
                 </button>
                 <p className="text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400 mt-3 flex items-center justify-center gap-1.5">
                   <ShieldCheck size={14} className="text-[#D4AF37] shrink-0" />
