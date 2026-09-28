@@ -100,7 +100,9 @@ export default function Contact() {
                   </div>
                   <div>
                     <p className="font-bold text-[#0A192F] dark:text-white">{t('hq_email')}</p>
-                    <p className="text-gray-600 dark:text-gray-300">info@yazjirealestate.com</p>
+                    <a href="mailto:saralouzon8@gmail.com" className="text-[#9A7B38] dark:text-[#D4AF37] hover:underline font-semibold">
+                      saralouzon8@gmail.com
+                    </a>
                   </div>
                 </div>
 

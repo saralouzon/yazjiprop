@@ -54,7 +54,9 @@ export default function Footer() {
             <p className="text-xs text-gray-600 dark:text-gray-300">Boulevard Plaza 1, Downtown Dubai</p>
             <p className="text-xs text-gray-600 dark:text-gray-300">Phone: +971 4 385 1985</p>
             <p className="text-xs text-gray-600 dark:text-gray-300">WhatsApp: +971 50 985 1985</p>
-            <p className="text-xs text-gray-600 dark:text-gray-300">Email: info@yazjirealestate.com</p>
+            <p className="text-xs text-gray-600 dark:text-gray-300">
+              Email: <a href="mailto:saralouzon8@gmail.com" className="text-[#9A7B38] dark:text-[#D4AF37] hover:underline font-semibold">saralouzon8@gmail.com</a>
+            </p>
           </div>
 
         </div>
