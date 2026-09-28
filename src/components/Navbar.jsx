@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Phone, ArrowRight, Globe, Menu, X, ShieldCheck } from 'lucide-react';
+import { Phone, ArrowRight, Globe, Menu, X, Sun, Moon } from 'lucide-react';
 import BrandLogo from './BrandLogo';
+import { useApp } from '../context/AppContext';
 
 export default function Navbar() {
+  const { lang, theme, toggleLang, toggleTheme, t } = useApp();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [lang, setLang] = useState('EN');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,86 +19,94 @@ export default function Navbar() {
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
       scrolled 
-        ? 'bg-[#0A192F]/95 backdrop-blur-md py-2.5 sm:py-3 border-b border-[#D4AF37]/30 shadow-2xl' 
-        : 'bg-gradient-to-b from-[#070F1E]/95 via-[#070F1E]/60 to-transparent py-4 sm:py-5'
+        ? 'bg-white/95 dark:bg-[#0A192F]/95 backdrop-blur-md py-2.5 sm:py-3 border-b border-[#D4AF37]/30 shadow-lg dark:shadow-2xl' 
+        : 'bg-gradient-to-b from-white/95 dark:from-[#070F1E]/95 via-transparent to-transparent py-4 sm:py-5'
     }`}>
       <div className="container px-4 sm:px-6 flex items-center justify-between">
         
-        {/* Seamless Professional Brand Logo */}
+        {/* Brand Logo */}
         <a href="#hero" className="flex items-center gap-3 group focus:outline-none">
           <BrandLogo size="medium" />
-          <div className="hidden xl:flex flex-col border-l border-[#D4AF37]/30 pl-3">
-            <span className="text-[10px] font-bold tracking-widest text-[#D4AF37] uppercase">Established 1985</span>
-            <span className="text-[9px] text-gray-400 tracking-wider">Dubai • UAE</span>
+          <div className="hidden xl:flex flex-col border-l dark:border-[#D4AF37]/30 border-gray-300 pl-3 rtl:border-l-0 rtl:border-r rtl:pl-0 rtl:pr-3">
+            <span className="text-[10px] font-bold tracking-widest text-[#D4AF37] uppercase">{t('est_1985')}</span>
+            <span className="text-[9px] text-gray-500 dark:text-gray-400 tracking-wider">{t('dubai_uae')}</span>
           </div>
         </a>
 
-        {/* Desktop Navigation Links */}
+        {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
-          <a href="#hero" className="text-xs xl:text-sm font-medium text-gray-200 hover:text-[#D4AF37] transition-colors">Home</a>
-          <a href="#legacy" className="text-xs xl:text-sm font-medium text-gray-200 hover:text-[#D4AF37] transition-colors">40-Year Legacy</a>
-          <a href="#management" className="text-xs xl:text-sm font-medium text-gray-200 hover:text-[#D4AF37] transition-colors">Asset Management</a>
-          <a href="#offplan" className="text-xs xl:text-sm font-medium text-gray-200 hover:text-[#D4AF37] transition-colors">Off-Plan Advisory</a>
-          <a href="#contact" className="text-xs xl:text-sm font-medium text-gray-200 hover:text-[#D4AF37] transition-colors">Contact HQ</a>
+          <a href="#hero" className="text-xs xl:text-sm font-semibold text-gray-800 dark:text-gray-200 hover:text-[#D4AF37] dark:hover:text-[#D4AF37] transition-colors">{t('nav_home')}</a>
+          <a href="#legacy" className="text-xs xl:text-sm font-semibold text-gray-800 dark:text-gray-200 hover:text-[#D4AF37] dark:hover:text-[#D4AF37] transition-colors">{t('nav_legacy')}</a>
+          <a href="#management" className="text-xs xl:text-sm font-semibold text-gray-800 dark:text-gray-200 hover:text-[#D4AF37] dark:hover:text-[#D4AF37] transition-colors">{t('nav_services')}</a>
+          <a href="#offplan" className="text-xs xl:text-sm font-semibold text-gray-800 dark:text-gray-200 hover:text-[#D4AF37] dark:hover:text-[#D4AF37] transition-colors">{t('nav_offplan')}</a>
+          <a href="#contact" className="text-xs xl:text-sm font-semibold text-gray-800 dark:text-gray-200 hover:text-[#D4AF37] dark:hover:text-[#D4AF37] transition-colors">{t('nav_contact')}</a>
         </nav>
 
         {/* Action Controls */}
-        <div className="hidden md:flex items-center gap-3 xl:gap-4">
+        <div className="hidden md:flex items-center gap-3">
+          
+          {/* Theme Switcher Toggle */}
           <button 
-            onClick={() => setLang(lang === 'EN' ? 'AR' : 'EN')}
-            className="flex items-center gap-1 text-xs font-semibold text-gray-300 hover:text-[#D4AF37] px-2.5 py-1.5 rounded-full border border-white/10 hover:border-[#D4AF37]/40 transition-all"
-            aria-label="Toggle Language"
+            onClick={toggleTheme}
+            className="p-2 rounded-full border border-gray-300 dark:border-white/10 text-gray-700 dark:text-gray-200 hover:text-[#D4AF37] hover:border-[#D4AF37] transition-all"
+            title="Toggle Light/Dark Theme"
           >
-            <Globe size={13} className="text-[#D4AF37]" />
-            <span>{lang}</span>
+            {theme === 'light' ? <Moon size={15} /> : <Sun size={15} className="text-[#D4AF37]" />}
           </button>
 
-          <a href="#list-property" className="btn-gold text-xs px-4 py-2.5 sm:px-6 sm:py-3">
-            <span>List Your Property</span>
-            <ArrowRight size={14} />
+          {/* Language Switcher Toggle */}
+          <button 
+            onClick={toggleLang}
+            className="flex items-center gap-1 text-xs font-bold text-gray-800 dark:text-gray-200 hover:text-[#D4AF37] px-3 py-1.5 rounded-full border border-gray-300 dark:border-white/10 hover:border-[#D4AF37] transition-all"
+          >
+            <Globe size={13} className="text-[#D4AF37]" />
+            <span>{lang === 'EN' ? 'العربية' : 'English'}</span>
+          </button>
+
+          <a href="#list-property" className="btn-gold text-xs px-4 py-2.5 sm:px-5 sm:py-2.5 font-bold">
+            <span>{t('nav_list_property')}</span>
+            <ArrowRight size={14} className="rtl:rotate-180" />
           </a>
         </div>
 
-        {/* Mobile Menu Toggle Button */}
+        {/* Mobile Header Controls */}
         <div className="flex items-center gap-2 lg:hidden">
-          <a href="#list-property" className="sm:hidden btn-gold text-[10px] px-3 py-2 font-bold">
-            List Property
-          </a>
+          <button 
+            onClick={toggleTheme}
+            className="p-1.5 rounded-full border border-gray-300 dark:border-white/10 text-gray-700 dark:text-gray-200"
+          >
+            {theme === 'light' ? <Moon size={16} /> : <Sun size={16} className="text-[#D4AF37]" />}
+          </button>
+
+          <button 
+            onClick={toggleLang}
+            className="text-xs font-bold text-gray-800 dark:text-gray-200 px-2 py-1 border rounded"
+          >
+            {lang === 'EN' ? 'العربية' : 'EN'}
+          </button>
 
           <button 
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="text-gray-200 hover:text-[#D4AF37] p-2 focus:outline-none rounded-lg border border-white/10 bg-[#0A192F]"
-            aria-label="Toggle Mobile Menu"
+            className="text-gray-800 dark:text-gray-200 hover:text-[#D4AF37] p-2 focus:outline-none rounded-lg border border-gray-300 dark:border-white/10 bg-white dark:bg-[#0A192F]"
           >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#0A192F] border-b border-[#D4AF37]/30 px-6 py-6 space-y-4 animate-fadeIn shadow-2xl max-h-[85vh] overflow-y-auto">
-          <div className="pb-3 border-b border-white/10 flex items-center justify-between">
-            <span className="text-xs uppercase font-bold text-[#D4AF37] tracking-widest">Navigation Menu</span>
-            <button 
-              onClick={() => setLang(lang === 'EN' ? 'AR' : 'EN')}
-              className="flex items-center gap-1 text-xs font-semibold text-gray-300 px-3 py-1 rounded-full border border-white/10"
-            >
-              <Globe size={13} className="text-[#D4AF37]" />
-              <span>{lang}</span>
-            </button>
-          </div>
-
-          <a href="#hero" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-semibold text-gray-200 hover:text-[#D4AF37] border-b border-white/5">Home</a>
-          <a href="#legacy" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-semibold text-gray-200 hover:text-[#D4AF37] border-b border-white/5">40-Year Legacy</a>
-          <a href="#management" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-semibold text-gray-200 hover:text-[#D4AF37] border-b border-white/5">Asset Management Services</a>
-          <a href="#offplan" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-semibold text-gray-200 hover:text-[#D4AF37] border-b border-white/5">Off-Plan Advisory</a>
-          <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-semibold text-gray-200 hover:text-[#D4AF37]">Contact Executive HQ</a>
+        <div className="lg:hidden bg-white dark:bg-[#0A192F] border-b border-[#D4AF37]/30 px-6 py-6 space-y-4 animate-fadeIn shadow-2xl max-h-[85vh] overflow-y-auto">
+          <a href="#hero" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-bold text-gray-800 dark:text-gray-200 hover:text-[#D4AF37] border-b border-gray-100 dark:border-white/5">{t('nav_home')}</a>
+          <a href="#legacy" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-bold text-gray-800 dark:text-gray-200 hover:text-[#D4AF37] border-b border-gray-100 dark:border-white/5">{t('nav_legacy')}</a>
+          <a href="#management" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-bold text-gray-800 dark:text-gray-200 hover:text-[#D4AF37] border-b border-gray-100 dark:border-white/5">{t('nav_services')}</a>
+          <a href="#offplan" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-bold text-gray-800 dark:text-gray-200 hover:text-[#D4AF37] border-b border-gray-100 dark:border-white/5">{t('nav_offplan')}</a>
+          <a href="#contact" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-bold text-gray-800 dark:text-gray-200 hover:text-[#D4AF37]">{t('nav_contact')}</a>
           
           <div className="pt-4 flex flex-col gap-3">
-            <a href="#list-property" onClick={() => setMobileMenuOpen(false)} className="btn-gold w-full justify-center text-sm py-3.5">
-              List Your Property With Us
-              <ArrowRight size={16} />
+            <a href="#list-property" onClick={() => setMobileMenuOpen(false)} className="btn-gold w-full justify-center text-sm py-3.5 font-bold">
+              {t('nav_list_property')}
+              <ArrowRight size={16} className="rtl:rotate-180" />
             </a>
           </div>
         </div>

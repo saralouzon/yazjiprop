@@ -1,7 +1,10 @@
 import React from 'react';
-import { Award, CheckCircle2, Shield, Sparkles, Building2, KeyRound } from 'lucide-react';
+import { CheckCircle2, Sparkles } from 'lucide-react';
+import { useApp } from '../context/AppContext';
 
 export default function OffPlanBrokerage() {
+  const { t } = useApp();
+
   const developers = [
     { name: "EMAAR Properties", highlight: "Downtown & Dubai Creek Allocation" },
     { name: "DAMAC Properties", highlight: "Luxury Waterfront & Golf Estates" },
@@ -12,36 +15,32 @@ export default function OffPlanBrokerage() {
   ];
 
   return (
-    <section id="offplan" className="section-padding bg-[#0A192F] relative overflow-hidden">
-      
-      {/* Decorative ambient background */}
-      <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#D4AF37]/10 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div className="container">
+    <section id="offplan" className="section-padding bg-[#FAF6F0] dark:bg-[#0A192F] transition-colors duration-300 relative overflow-hidden">
+      <div className="container px-4 sm:px-6">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="badge-gold mb-4">VIP Brokerage & Developer Alliances</span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white mb-6 font-heading">
-            Exclusive <span className="text-gold-gradient">Off-Plan Allocations</span>
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <span className="badge-gold mb-3 sm:mb-4">{t('offplan_tag')}</span>
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[#0A192F] dark:text-white mb-4 font-heading">
+            {t('offplan_title_1')} <span className="text-gold-gradient">{t('offplan_title_2')}</span>
           </h2>
-          <p className="text-gray-300 text-base md:text-lg leading-relaxed">
-            Leveraging our 40-year standing in the UAE market, Yazji Real Estate provides investors and landlords direct access to high-demand flagship launches prior to public release.
+          <p className="text-gray-700 dark:text-gray-300 text-xs sm:text-base leading-relaxed">
+            {t('offplan_desc')}
           </p>
         </div>
 
         {/* Developer Badges Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-12 sm:mb-16">
           {developers.map((dev, idx) => (
-            <div key={idx} className="glass-card p-6 border border-[#D4AF37]/30 hover:border-[#D4AF37] transition-all group">
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-xs font-bold tracking-widest text-[#D4AF37] uppercase">Licensed Allocation Partner</span>
+            <div key={idx} className="glass-card p-6 border border-[#D4AF37]/30 hover:border-[#D4AF37] transition-all group rtl:text-right">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-[10px] font-bold tracking-widest text-[#9A7B38] dark:text-[#D4AF37] uppercase">{t('dev_partner')}</span>
                 <Sparkles size={16} className="text-[#D4AF37] opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
-              <h3 className="text-2xl font-black text-white font-heading mb-2 group-hover:text-gold-gradient transition-colors">
+              <h3 className="text-xl sm:text-2xl font-black text-[#0A192F] dark:text-white font-heading mb-1 group-hover:text-gold-gradient transition-colors">
                 {dev.name}
               </h3>
-              <p className="text-xs text-gray-400 font-medium">
+              <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">
                 {dev.highlight}
               </p>
             </div>
@@ -49,40 +48,40 @@ export default function OffPlanBrokerage() {
         </div>
 
         {/* Advisory Services Card */}
-        <div className="glass-card p-8 md:p-12 bg-gradient-to-r from-[#121212] via-[#070F1E] to-[#0A192F] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="glass-card p-6 sm:p-10 md:p-12 bg-white dark:bg-gradient-to-r dark:from-[#121212] dark:via-[#070F1E] dark:to-[#0A192F] grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
           
-          <div className="lg:col-span-8 space-y-4">
-            <span className="badge-gold">Private Wealth & Off-Plan Advisory</span>
-            <h3 className="text-2xl md:text-3xl font-bold text-white font-heading">
-              Secure Direct Developer Pricing & Priority Unit Selection
+          <div className="lg:col-span-8 space-y-3 sm:space-y-4 rtl:text-right">
+            <span className="badge-gold">{t('advisory_tag')}</span>
+            <h3 className="text-xl sm:text-3xl font-bold text-[#0A192F] dark:text-white font-heading">
+              {t('advisory_title')}
             </h3>
-            <p className="text-sm text-gray-300 leading-relaxed">
-              Our brokerage desk represents buyers and asset consolidators at zero buyer commission. Gain first-tier access to pre-launch inventories with optimal payment plans and capital growth trajectories.
+            <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-300 leading-relaxed">
+              {t('advisory_desc')}
             </p>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
-              <div className="flex items-center gap-2 text-xs font-semibold text-gray-200">
-                <CheckCircle2 size={16} className="text-[#D4AF37]" />
-                Zero Buyer Commission
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 sm:gap-3 pt-2">
+              <div className="flex items-center gap-2 text-xs font-bold text-gray-800 dark:text-gray-200">
+                <CheckCircle2 size={16} className="text-[#D4AF37] shrink-0" />
+                {t('adv_c1')}
               </div>
-              <div className="flex items-center gap-2 text-xs font-semibold text-gray-200">
-                <CheckCircle2 size={16} className="text-[#D4AF37]" />
-                Direct Escrow Account Contracting
+              <div className="flex items-center gap-2 text-xs font-bold text-gray-800 dark:text-gray-200">
+                <CheckCircle2 size={16} className="text-[#D4AF37] shrink-0" />
+                {t('adv_c2')}
               </div>
-              <div className="flex items-center gap-2 text-xs font-semibold text-gray-200">
-                <CheckCircle2 size={16} className="text-[#D4AF37]" />
-                Golden Visa Eligibility Assistance
+              <div className="flex items-center gap-2 text-xs font-bold text-gray-800 dark:text-gray-200">
+                <CheckCircle2 size={16} className="text-[#D4AF37] shrink-0" />
+                {t('adv_c3')}
               </div>
-              <div className="flex items-center gap-2 text-xs font-semibold text-gray-200">
-                <CheckCircle2 size={16} className="text-[#D4AF37]" />
-                Handover Leasing Integration
+              <div className="flex items-center gap-2 text-xs font-bold text-gray-800 dark:text-gray-200">
+                <CheckCircle2 size={16} className="text-[#D4AF37] shrink-0" />
+                {t('adv_c4')}
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-4 text-center lg:text-right">
-            <a href="#contact" className="btn-gold text-sm px-6 py-4 w-full sm:w-auto inline-flex justify-center">
-              Request Off-Plan Access
+          <div className="lg:col-span-4 text-center lg:text-right rtl:lg:text-left">
+            <a href="#contact" className="btn-gold text-xs sm:text-sm px-6 py-3.5 w-full sm:w-auto inline-flex justify-center font-bold">
+              {t('btn_request_offplan')}
             </a>
           </div>
 

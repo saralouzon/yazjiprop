@@ -1,9 +1,12 @@
 import React from 'react';
 import { Phone, MessageCircle } from 'lucide-react';
+import { useApp } from '../context/AppContext';
 
 export default function FloatingWidgets() {
+  const { t, lang } = useApp();
+
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex flex-col gap-2.5 sm:gap-3 items-end pointer-events-auto">
+    <div className={`fixed bottom-4 ${lang === 'AR' ? 'left-4 sm:left-6 items-start' : 'right-4 sm:right-6 items-end'} sm:bottom-6 z-50 flex flex-col gap-2.5 sm:gap-3 pointer-events-auto`}>
       
       {/* WhatsApp Button */}
       <a 
@@ -14,7 +17,7 @@ export default function FloatingWidgets() {
         aria-label="Contact Yazji Real Estate on WhatsApp"
       >
         <MessageCircle size={18} className="fill-current shrink-0" />
-        <span className="text-xs font-semibold">WhatsApp</span>
+        <span className="text-xs font-semibold">{t('w_whatsapp')}</span>
       </a>
 
       {/* Call Direct Button */}
@@ -24,7 +27,7 @@ export default function FloatingWidgets() {
         aria-label="Call Yazji Real Estate Direct"
       >
         <Phone size={16} className="fill-current shrink-0" />
-        <span className="text-xs font-bold">Call HQ</span>
+        <span className="text-xs font-bold">{t('w_call')}</span>
       </a>
 
     </div>

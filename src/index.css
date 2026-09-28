@@ -1,54 +1,63 @@
 /* 
-  Yazji Real Estate - Ultra-Luxury Dark Mode Styling System
-  Palette: Midnight Navy (#0A192F), Matte Black (#121212), Brushed Gold (#D4AF37)
-  Typography: Cinzel & Playfair Display (Serif), Plus Jakarta Sans (Sans-serif)
+  Yazji Real Estate - Ultra-Luxury Dual Theme & Dual Language (Arabic / English)
 */
 
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Cinzel:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap');
+
 :root {
-  --bg-midnight: #0A192F;
-  --bg-obsidian: #070F1E;
-  --bg-matte: #121212;
-  --bg-card: rgba(18, 18, 18, 0.75);
-  --bg-glass: rgba(10, 25, 47, 0.85);
-  
   --gold-primary: #D4AF37;
   --gold-light: #F3E5AB;
   --gold-dark: #9A7B38;
   --gold-glow: rgba(212, 175, 55, 0.35);
   
-  --text-main: #F0F4F8;
-  --text-muted: #94A3B8;
-  --text-gold: #D4AF37;
-  
-  --border-gold: rgba(212, 175, 55, 0.3);
-  --border-muted: rgba(255, 255, 255, 0.08);
-
-  --font-heading: 'Cinzel', 'Playfair Display', serif;
-  --font-serif: 'Playfair Display', serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
-  
-  --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --font-heading-en: 'Cinzel', 'Playfair Display', serif;
+  --font-body-en: 'Plus Jakarta Sans', sans-serif;
+  --font-heading-ar: 'Cairo', 'Tajawal', sans-serif;
+  --font-body-ar: 'Tajawal', 'Cairo', sans-serif;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* RTL Arabic typography overrides */
+[dir="rtl"] h1, 
+[dir="rtl"] h2, 
+[dir="rtl"] h3, 
+[dir="rtl"] h4, 
+[dir="rtl"] .font-heading {
+  font-family: var(--font-heading-ar) !important;
+}
+
+[dir="rtl"] body {
+  font-family: var(--font-body-ar) !important;
+}
+
+[dir="ltr"] h1, 
+[dir="ltr"] h2, 
+[dir="ltr"] h3, 
+[dir="ltr"] h4, 
+[dir="ltr"] .font-heading {
+  font-family: var(--font-heading-en);
+}
+
+[dir="ltr"] body {
+  font-family: var(--font-body-en);
 }
 
 html {
   scroll-behavior: smooth;
-  font-family: var(--font-body);
-  background-color: var(--bg-obsidian);
-  color: var(--text-main);
   overflow-x: hidden;
 }
 
+/* Light Mode Defaults */
 body {
-  background-color: var(--bg-obsidian);
-  color: var(--text-main);
+  background-color: #FAF6F0;
+  color: #0A192F;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Dark Mode Overrides */
+.dark body {
+  background-color: #070F1E;
+  color: #F0F4F8;
 }
 
 /* Custom Scrollbar */
@@ -56,25 +65,14 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg-obsidian);
+  background: #FAF6F0;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #070F1E;
 }
 ::-webkit-scrollbar-thumb {
   background: var(--gold-dark);
   border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--gold-primary);
-}
-
-/* Typography Utilities */
-h1, h2, h3, h4, .font-heading {
-  font-family: var(--font-heading);
-  letter-spacing: 0.5px;
-  font-weight: 700;
-}
-
-.font-serif {
-  font-family: var(--font-serif);
 }
 
 .text-gold {
@@ -82,79 +80,97 @@ h1, h2, h3, h4, .font-heading {
 }
 
 .text-gold-gradient {
+  background: linear-gradient(135deg, #B89628 0%, #D4AF37 50%, #9A7B38 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .text-gold-gradient {
   background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #9A7B38 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Luxury Card & Glassmorphism */
+/* Glassmorphism Cards for Light & Dark Themes */
 .glass-card {
-  background: var(--bg-card);
+  background: #FFFFFF;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(10, 25, 47, 0.05);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .glass-card {
+  background: rgba(18, 18, 18, 0.75);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-gold);
-  border-radius: 12px;
+  border-color: rgba(212, 175, 55, 0.3);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-  transition: var(--transition);
 }
 
 .glass-card:hover {
   border-color: var(--gold-primary);
-  box-shadow: 0 25px 50px rgba(212, 175, 55, 0.15);
-  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+  transform: translateY(-3px);
 }
 
 /* Gold Gradient Buttons */
 .btn-gold {
   background: linear-gradient(135deg, #D4AF37 0%, #B89628 100%);
   color: #0A192F;
-  font-family: var(--font-body);
   font-weight: 700;
-  letter-spacing: 1px;
-  padding: 14px 28px;
+  letter-spacing: 0.5px;
+  padding: 12px 24px;
   border-radius: 6px;
   border: none;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   text-transform: uppercase;
   font-size: 0.85rem;
-  transition: var(--transition);
-  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
   text-decoration: none;
 }
 
 .btn-gold:hover {
   background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 100%);
-  box-shadow: 0 6px 30px rgba(212, 175, 55, 0.5);
+  box-shadow: 0 6px 25px rgba(212, 175, 55, 0.5);
   transform: translateY(-2px);
 }
 
 .btn-outline-gold {
   background: transparent;
-  color: var(--gold-primary);
-  font-family: var(--font-body);
+  color: #0A192F;
   font-weight: 600;
-  letter-spacing: 1px;
-  padding: 13px 26px;
+  letter-spacing: 0.5px;
+  padding: 11px 22px;
   border-radius: 6px;
   border: 1px solid var(--gold-primary);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   text-transform: uppercase;
   font-size: 0.85rem;
-  transition: var(--transition);
+  transition: all 0.3s ease;
   text-decoration: none;
+}
+
+.dark .btn-outline-gold {
+  color: var(--gold-primary);
 }
 
 .btn-outline-gold:hover {
   background: rgba(212, 175, 55, 0.12);
-  color: var(--gold-light);
-  border-color: var(--gold-light);
+  color: #0A192F;
+  border-color: var(--gold-primary);
   transform: translateY(-2px);
+}
+
+.dark .btn-outline-gold:hover {
+  color: var(--gold-light);
 }
 
 /* Layout Container */
@@ -165,12 +181,12 @@ h1, h2, h3, h4, .font-heading {
 }
 
 .section-padding {
-  padding: 100px 0;
+  padding: 90px 0;
 }
 
 @media (max-width: 768px) {
   .section-padding {
-    padding: 60px 0;
+    padding: 55px 0;
   }
 }
 
@@ -180,41 +196,30 @@ h1, h2, h3, h4, .font-heading {
   align-items: center;
   gap: 8px;
   padding: 6px 16px;
-  background: rgba(212, 175, 55, 0.1);
-  border: 1px solid var(--border-gold);
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid var(--gold-primary);
   border-radius: 30px;
-  color: var(--gold-primary);
+  color: #9A7B38;
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   text-transform: uppercase;
+}
+
+.dark .badge-gold {
+  color: var(--gold-primary);
 }
 
 /* Micro-animations */
 @keyframes pulseGlow {
   0%, 100% {
-    box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
   }
   50% {
-    box-shadow: 0 0 25px rgba(212, 175, 55, 0.8);
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.6);
   }
 }
 
 .pulse-glow {
   animation: pulseGlow 3s infinite ease-in-out;
-}
-
-/* Logo handling */
-.user-logo-container {
-  display: flex;
-  align-items: center;
-  background: #FFFFFF;
-  padding: 4px 12px;
-  border-radius: 6px;
-  box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
-}
-
-.user-logo-img {
-  height: 48px;
-  object-fit: contain;
 }

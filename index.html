@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/jpeg" href="/user_logo.jpg" />
@@ -7,15 +7,16 @@
     <title>Yazji Real Estate | Trusted Property & Asset Management Since 1985</title>
     <meta name="description" content="Yazji Real Estate - Established 1985. Dubai's premier corporate property and asset management hub offering tenant vetting, Ejari compliance, yield optimization, and VIP off-plan brokerage." />
     
-    <!-- Google Fonts -->
+    <!-- Google Fonts: English & Arabic Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Cinzel:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     
-    <!-- Tailwind CSS Play CDN for instant complete styling -->
+    <!-- Tailwind CSS Play CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
+        darkMode: 'class',
         theme: {
           extend: {
             colors: {
@@ -23,13 +24,14 @@
               obsidian: '#070F1E',
               matte: '#121212',
               gold: '#D4AF37',
+              ivory: '#FAF6F0',
             }
           }
         }
       }
     </script>
   </head>
-  <body class="bg-[#070F1E] text-white">
+  <body class="bg-[#FAF6F0] dark:bg-[#070F1E] text-[#0A192F] dark:text-white transition-colors duration-300">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
