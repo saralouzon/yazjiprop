@@ -1,0 +1,46 @@
+/*
+Theme Name: Yazji Real Estate
+Theme URI: https://yazjirealestate.com
+Author: Yazji Real Estate Design Desk
+Author URI: https://yazjirealestate.com
+Description: Ultra-luxury corporate identity and property asset management theme for Yazji Real Estate (Established 1985 in Dubai). Features dark mode styling (#0A192F, #121212, #D4AF37), responsive landlord hub, Ejari legal governance details, off-plan developer advisory, zero listing constraints, and floating contact widgets.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.5
+Requires PHP: 7.4
+Text Domain: yazji-realestate
+Domain Path: /languages
+Tags: dark-mode, luxury, real-estate, corporate, custom-header, full-width-template, translation-ready
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+*/
+
+:root {
+  --bg-midnight: #0A192F;
+  --bg-obsidian: #070F1E;
+  --bg-matte: #121212;
+  --gold-primary: #D4AF37;
+  --gold-light: #F3E5AB;
+  --gold-dark: #9A7B38;
+  --text-main: #F0F4F8;
+  --text-muted: #94A3B8;
+  --font-heading: 'Cinzel', 'Playfair Display', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  margin: 0;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: #FFFFFF;
+}
+
+.text-gold {
+  color: var(--gold-primary);
+}
