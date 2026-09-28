@@ -1,8 +1,8 @@
 /* 
-  Yazji Real Estate - Ultra-Luxury Dual Theme & Dual Language (Arabic / English)
+  Yazji Real Estate - Dual Theme & Arabic (IBM Plex Sans Arabic) Styling
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Cinzel:wght@400;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
 
 :root {
   --gold-primary: #D4AF37;
@@ -12,21 +12,18 @@
   
   --font-heading-en: 'Cinzel', 'Playfair Display', serif;
   --font-body-en: 'Plus Jakarta Sans', sans-serif;
-  --font-heading-ar: 'Cairo', 'Tajawal', sans-serif;
-  --font-body-ar: 'Tajawal', 'Cairo', sans-serif;
+  --font-ar: 'IBM Plex Sans Arabic', sans-serif;
 }
 
-/* RTL Arabic typography overrides */
+/* RTL Arabic typography overrides (IBM Plex Sans Arabic) */
+[dir="rtl"] *,
 [dir="rtl"] h1, 
 [dir="rtl"] h2, 
 [dir="rtl"] h3, 
 [dir="rtl"] h4, 
-[dir="rtl"] .font-heading {
-  font-family: var(--font-heading-ar) !important;
-}
-
+[dir="rtl"] .font-heading,
 [dir="rtl"] body {
-  font-family: var(--font-body-ar) !important;
+  font-family: var(--font-ar) !important;
 }
 
 [dir="ltr"] h1, 
